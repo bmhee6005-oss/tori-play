@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF9F0">
+<title>손주와 함께하는 놀이터 · 한자 그림마을 &amp; 토리의 수학놀이</title>
+<style>
+:root{
+  --paper:#FFF9F0; --ink:#2E2A24; --ink2:#6E6357; --line:#E8DAC4;
+  --forest:#2D6A4F; --forest2:#1F4D38; --leaf:#E4EFE3; --leaf2:#CFE3D2;
+  --tang:#E76F51; --gold:#E2A63C;
+  --peach:#FFCBA4; --peach-deep:#F2A06F; --peach-dark:#C97B4B; --mint:#7ECFB8; --mint-deep:#46AE93;
+  --shadow:0 1px 0 rgba(110,85,50,.10), 0 10px 26px rgba(110,85,50,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); font-size:17px; line-height:1.6;
+  font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(190,160,120,.16) 1px, transparent 1.2px);
+  background-size:22px 22px;
+  padding:0 0 env(safe-area-inset-bottom);
+  overflow-x:hidden;
+}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 34px}
+.hero{text-align:center;padding:18px 8px 8px}
+.kicker{display:inline-block;margin:0;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--tang);background:#FBE7DD;border:1px solid #F1CDBB;border-radius:999px;padding:6px 14px}
+.hero h1{font-size:clamp(26px,6.4vw,40px);line-height:1.22;margin:12px 0 8px;letter-spacing:-.5px;font-weight:800}
+.hero .lead{margin:0 auto;max-width:620px;font-size:clamp(15px,3.8vw,18px);color:var(--ink2)}
+.cards{display:grid;grid-template-columns:1fr;gap:18px;margin-top:22px}
+@media(min-width:760px){ .cards{grid-template-columns:1fr 1fr;gap:22px} }
+.card{
+  border-radius:28px; padding:20px 18px 18px; box-shadow:var(--shadow);
+  display:flex; flex-direction:column; gap:12px;
+}
+.card.hanja{background:linear-gradient(160deg,#FFF4E4,#FDEBDD);border:1px solid #F1D9C2}
+.card.math{background:linear-gradient(160deg,#FFF8E7,#FFEBD3);border:1px solid #F6D6B5}
+.art{width:100%;max-width:220px;margin:0 auto}
+.art svg{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 6px 16px rgba(120,90,50,.10)}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;border-radius:999px;padding:5px 12px}
+.hanja .badge{background:var(--leaf);border:1px solid var(--leaf2);color:var(--forest2)}
+.math .badge{background:#E6F5EE;border:1px solid #BFE5D6;color:#1F6B57}
+.card h2{font-size:clamp(24px,5.6vw,30px);line-height:1.2;margin:2px 0 0;letter-spacing:-.3px;font-weight:800}
+.hanja h2{color:var(--forest2)}
+.math h2{color:#B85E33}
+.card p.desc{margin:0;font-size:15.5px;color:var(--ink2)}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:60px;padding:12px 18px;border-radius:18px;text-decoration:none;
+  font-size:clamp(17px,4.4vw,20px);font-weight:800;letter-spacing:-.2px;
+  transition:transform .08s ease;border:1.5px solid transparent;
+}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn.hanja-primary{background:var(--forest);color:#fff;box-shadow:0 4px 0 var(--forest2)}
+.btn.math-primary{background:var(--peach-deep);color:#4A2A12;box-shadow:0 4px 0 var(--peach-dark)}
+.btn.line{background:#FFFDF8;border-color:var(--line);color:var(--ink);font-size:clamp(15px,4vw,17px);font-weight:700;min-height:52px;box-shadow:0 2px 0 rgba(110,85,50,.08)}
+.help{margin-top:26px;background:#FFFDF8;border:1px solid var(--line);border-radius:24px;padding:18px 20px;box-shadow:0 1px 0 rgba(110,85,50,.06)}
+.help h2{margin:0 0 8px;font-size:19px;font-weight:800}
+.help ol{margin:0;padding-left:1.25em;color:var(--ink2);font-size:15.5px}
+.help li{margin:6px 0}
+.help b{color:var(--ink)}
+.foot{text-align:center;margin-top:22px;font-size:13.5px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="kicker">🌿 손주와 함께하는 놀이터</p>
+    <h1>오늘은 어떤 놀이를 할까요?</h1>
+    <p class="lead">큰 버튼을 누르면 바로 열려요. PC에서는 ‘PC에 저장’을 눌러 받은 파일 하나만 있으면 인터넷 없이도 열 수 있어요.</p>
+  </header>
+
+  <section class="cards" aria-label="놀이 두 가지">
+    <article class="card hanja">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 160 110" role="img" aria-label="한자 그림마을 마을 풍경">
+          <rect width="160" height="110" rx="18" fill="#FBF1E2"/>
+          <circle cx="124" cy="24" r="13" fill="#F6B942"/>
+          <path d="M0 88 Q40 66 80 84 T160 84 V110 H0 Z" fill="#D6E8DA"/>
+          <path d="M0 98 Q50 82 100 96 T160 94 V110 H0 Z" fill="#B9D5B9"/>
+          <path d="M52 64 L80 40 L108 64 Z" fill="#E76F51"/>
+          <rect x="60" y="64" width="40" height="30" rx="4" fill="#FFF7E8" stroke="#C9A87C" stroke-width="2"/>
+          <rect x="74" y="76" width="12" height="18" rx="2" fill="#8A5A3B"/>
+          <rect x="64" y="69" width="8" height="8" rx="1.5" fill="#BFE3E0"/>
+          <g>
+            <path d="M24 84 v7" stroke="#7FA88B" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="80" r="5.5" fill="#F6B942"/><circle cx="24" cy="80" r="2" fill="#FFF9F0"/>
+            <path d="M40 88 v7" stroke="#7FA88B" stroke-width="2" stroke-linecap="round"/><circle cx="40" cy="84" r="5.5" fill="#E76F51"/><circle cx="40" cy="84" r="2" fill="#FFF9F0"/>
+            <path d="M126 86 v7" stroke="#7FA88B" stroke-width="2" stroke-linecap="round"/><circle cx="126" cy="82" r="5.5" fill="#F6B942"/><circle cx="126" cy="82" r="2" fill="#FFF9F0"/>
+            <path d="M140 88 v7" stroke="#7FA88B" stroke-width="2" stroke-linecap="round"/><circle cx="140" cy="84" r="5.5" fill="#E76F51"/><circle cx="140" cy="84" r="2" fill="#FFF9F0"/>
+          </g>
+        </svg>
+      </div>
+      <span class="badge">8급 50자 · 다섯 마을</span>
+      <h2>한자 그림마을</h2>
+      <p class="desc">그림으로 쉬운 한자 50자를 마을을 돌며 배워요. 글자 카드, 손가락 따라 쓰기와 획순 보기, 소리 듣기, 소리·뜻 놀이, 8급 모의시험과 프린트까지.</p>
+      <div class="btns">
+        <a class="btn hanja-primary" href="hanja/index.html">🏘️ 한자 그림마을 열기 →</a>
+        <a class="btn line" href="download/hanja-village.html" download="한자_그림마을.html">⬇️ PC에 저장 — 한 파일로 열기</a>
+      </div>
+    </article>
+
+    <article class="card math">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 160 110" role="img" aria-label="토리 얼굴과 숫자">
+          <rect width="160" height="110" rx="18" fill="#FFF3DC"/>
+          <circle cx="20" cy="22" r="11" fill="#7ECFB8"/><text x="20" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="sans-serif">1</text>
+          <circle cx="140" cy="22" r="11" fill="#F2A06F"/><text x="140" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="sans-serif">2</text>
+          <circle cx="142" cy="88" r="11" fill="#7ECFB8"/><text x="142" y="93" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="sans-serif">3</text>
+          <circle cx="18" cy="88" r="11" fill="#F2A06F"/><text x="18" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="sans-serif">+</text>
+          <circle cx="80" cy="64" r="30" fill="#FFCBA4" stroke="#fff" stroke-width="3"/>
+          <path d="M80 34 q2 -10 11 -12 q0 10 -11 12z" fill="#7ECFB8"/>
+          <circle cx="69" cy="61" r="3.4" fill="#5A3E36"/><circle cx="91" cy="61" r="3.4" fill="#5A3E36"/>
+          <path d="M72 72 q8 8 16 0" stroke="#5A3E36" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <circle cx="61" cy="69" r="4" fill="#F2A06F" opacity=".45"/><circle cx="99" cy="69" r="4" fill="#F2A06F" opacity=".45"/>
+        </svg>
+      </div>
+      <span class="badge">1~6학년 · 연산 놀이</span>
+      <h2>토리의 수학놀이</h2>
+      <p class="desc">토리와 함께 1~6학년 수학을 놀이로 익혀요. 스피드 게임, 무한 연습, 학교 시험 대비, 사고력 퍼즐, 학습지 프린트와 오답노트까지.</p>
+      <div class="btns">
+        <a class="btn math-primary" href="math/index.html">🍑 토리의 수학놀이 열기 →</a>
+        <a class="btn line" href="download/tori-math.html" download="토리의_수학놀이.html">⬇️ PC에 저장 — 한 파일로 열기</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="help">
+    <h2>이렇게 써요</h2>
+    <ol>
+      <li><b>폰·태블릿</b> — 위의 큰 버튼을 누르면 바로 열려요.</li>
+      <li><b>PC</b> — ‘PC에 저장’을 눌러 받은 파일을 바탕화면에 두고 두 번 누르면(더블클릭) 인터넷 없이 바로 열려요.</li>
+      <li>모은 점수·출석 도장은 그 기기의 브라우저에 저장돼요. 다른 기기나 브라우저에서는 새로 시작해요.</li>
+    </ol>
+  </section>
+
+  <p class="foot">한자 그림마을 · 토리의 수학놀이 — 손주와 함께 즐겁게 배워요 🌱</p>
+</main>
+</body>
+</html>
