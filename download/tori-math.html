@@ -513,13 +513,39 @@
     #app{max-width:none;}
     body{overflow:visible;}
   }
+  /* ── 오답 풀이 상자 · 토스 빌드 헤더 정리 (2026-12-28) ── */
+  .solbox{margin-top:12px;width:100%;background:#FFFDF6;border:3px solid var(--mint);border-radius:18px;padding:14px 16px;text-align:left;
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;font-size:1rem;line-height:1.55;color:var(--ink);
+    box-shadow:0 4px 0 var(--shadow);}
+  .solbox[hidden]{display:none !important;}
+  .solbox .solhead{font-family:'Jua','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:1.12rem;color:var(--mint-deep);margin-bottom:6px;line-height:1.4;}
+  .solbox .solhead b{color:var(--peach-deep);font-size:1.25rem;}
+  .solbox .solhead .solhead-sub{font-size:.85rem;color:var(--ink-soft);font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;margin-left:4px;}
+  .solbox .solsteps{display:flex;flex-direction:column;gap:5px;}
+  .solbox .solstep{display:flex;gap:8px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px 10px;font-size:1.02rem;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;}
+  .solbox .solstep .solno{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--mint);color:#fff;font-family:'Jua','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:.85rem;display:flex;align-items:center;justify-content:center;margin-top:2px;}
+  .solbox .soltip{margin-top:8px;color:var(--ink-soft);font-size:.94rem;line-height:1.5;word-break:keep-all;}
+  .solbox .soltip b{color:var(--mint-deep);}
+  .solbox .solnext{margin-top:12px;width:100%;padding:14px 18px;min-height:48px;font-size:1.15rem;color:#fff;}
+  .review-item .rsol{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;font-size:.85rem;color:var(--mint-deep);margin-top:3px;line-height:1.45;word-break:keep-all;}
+  #s-speed .qwrap .solbox{flex:0 0 auto;}
+  #s-speed .qwrap{gap:14px;}
+  #maze-qmodal{align-items:flex-start;overflow-y:auto;}
+  #maze-qmodal .result{max-height:calc(100dvh - 40px);overflow-y:auto;}
+  /* 토스 빌드: 토스 내비게이션 바와 겹치는 미니앱 자체 헤더·뒤로가기 버튼은 숨긴다 */
+  html.toss-build .back:not(.no-print){display:none !important;}
+  html.toss-build .crumb{display:none !important;}
+  html.toss-build .topbar.toss-empty{display:none !important;}
+  html.toss-build .topbar:not(:has(> :not(.back):not(.crumb))){display:none !important;}
+  html.toss-build .topbar{justify-content:flex-end;}
+  html.toss-build .screen{padding-top:calc(14px + env(safe-area-inset-top));}
   /* ── 피클 미니앱 · 단독 브라우저 보정 (2026-12-25) ── */
   .screen{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom));}
   /* QA 보완: 두꺼운 테두리·여백 없이 눌리던 버튼을 손가락 44px 이상으로, 한 글자씩 세로로 찢어지던 버튼 고침 */
   .reveal-all-btn{display:flex;align-items:center;justify-content:center;padding:14px 18px;font-size:1.15rem;min-height:50px;}
   .rowbtns{flex-wrap:wrap;}
   #review-btns .btn{flex:1 1 100%;}
-  .vert-toggle,.sig-toggle,.tf-mini,.wk-btn,#s-maker .topbar .btn{min-height:44px;}
+  .vert-toggle,.sig-toggle,.tf-mini,.wk-btn,#s-maker .topbar .btn,#s-think .topbar .btn,#s-solo .topbar .btn{min-height:44px;}
   .wk-btn{display:inline-flex;align-items:center;justify-content:center;}
   .unit-print-btn{min-height:46px;min-width:46px;}
   .review-item .rdel{min-width:44px;min-height:44px;}
@@ -652,6 +678,7 @@
         <div class="mcq-visual" id="mcq-visual"></div>
       </div>
       <div class="mcq-choices" id="mcq-choices"></div>
+      <div class="solbox" id="mcq-sol" hidden></div>
       <div class="toritalk">
         <div class="tori happy" id="mcq-tori"><div class="sprout"></div><div class="face"><div class="eye l"></div><div class="eye r"></div><div class="cheek l"></div><div class="cheek r"></div><div class="mouth"></div></div></div>
         <div class="speech" id="mcq-talk">알맞은 답을 콕! 눌러봐.</div>
@@ -772,6 +799,7 @@
           <button class="btn btn-mint" onclick="makerCheckAnswer()">확인</button>
         </div>
         <div id="maker-feedback" style="text-align:center;font-family:'Jua','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;margin-top:8px;min-height:1.4em;"></div>
+        <div class="solbox" id="maker-sol" hidden></div>
         <div class="rowbtns" style="margin-top:14px;">
           <button class="btn btn-mint" onclick="saveMyProblemToLibrary()">💾 앱에 저장</button>
           <button class="btn btn-big" onclick="makerCopyStory()">📋 이야기씨앗으로 이어쓰기</button>
@@ -842,6 +870,7 @@
         <div class="qtext" id="maze-qtext" style="font-size:2.1rem;">7 + 8</div>
       </div>
       <div class="answers" id="maze-answers" style="margin-top:16px;"></div>
+      <div class="solbox" id="maze-sol" hidden></div>
     </div>
   </div>
 
@@ -859,6 +888,7 @@
     <div class="qwrap">
       <div class="qcard"><div class="qtag" id="speed-qtag" style="display:none;"></div><div class="qtext" id="qtext">7 + 5</div></div>
       <div class="answers" id="answers"></div>
+      <div class="solbox" id="speed-sol" hidden></div>
     </div>
     <div class="toritalk">
       <div class="tori happy" id="speed-tori"><div class="sprout"></div><div class="face"><div class="eye l"></div><div class="eye r"></div><div class="cheek l"></div><div class="cheek r"></div><div class="mouth"></div></div></div>
@@ -909,6 +939,7 @@
         <div class="calc-eq" id="calc-eq">=</div>
         <div class="calc-ans" id="calc-ans">?</div>
       </div>
+      <div class="solbox" id="calc-sol" hidden></div>
       <button class="vert-toggle" id="calc-vert-toggle" onclick="toggleCalcVert()">🧮 세로로 보기</button>
       <div class="vert-wrap" id="calc-vert-wrap"></div>
       <button class="vert-toggle" id="calc-hint-toggle" style="display:none;" onclick="showCalcHint()">💡 개념 힌트</button>
@@ -975,12 +1006,457 @@
 <script>
 /* ============ navigation ============ */
 const screens=['home','grade','mode','speed','think','solo','calc','calcdiff','gamechar','gamemaze','review','maker','printsheet','streak','challenge','concept','puzzle','olympiad','schooltest','mcq'];
-function go(s){
+/* 토스 빌드(TOSS_ENV)에서는 토스 내비게이션 바의 뒤로가기(웹뷰 history.back → popstate)와 화면 이동을 이어 줍니다.
+   단독 웹·피클 미니앱(TOSS_ENV=false)에서는 기존 자체 뒤로가기 버튼과 go() 동작을 그대로 씁니다. */
+const TOSS_ENV = !!window.__TORI_TOSS__;
+let curScreen = 'home';
+let tossStack = ['home'];
+function applyScreen(s){
+  curScreen = s;
   screens.forEach(x=>document.getElementById('s-'+x).classList.toggle('on',x===s));
   closeOverlay();
   closeMazeOverlay();
   const qm=document.getElementById('maze-qmodal'); if(qm) qm.classList.remove('on');
 }
+function go(s){
+  if(!TOSS_ENV){ applyScreen(s); return; }
+  if(s===curScreen){ applyScreen(s); return; }
+  const idx=tossStack.lastIndexOf(s);
+  if(idx>=0 && idx<tossStack.length-1){
+    try{ history.go(idx-(tossStack.length-1)); tossStack=tossStack.slice(0, idx+1); applyScreen(s); return; }catch(e){}
+  }
+  tossStack.push(s);
+  try{ history.pushState({toriStack:tossStack.slice()}, ''); }catch(e){}
+  applyScreen(s);
+}
+if(TOSS_ENV){
+  document.documentElement.classList.add('toss-build');
+  document.querySelectorAll('.topbar').forEach(function(bar){
+    const hasExtra=[].some.call(bar.children, function(c){ return !c.classList.contains('back') && !c.classList.contains('crumb'); });
+    if(!hasExtra) bar.classList.add('toss-empty');
+  });
+  try{ history.replaceState({toriStack:['home']}, ''); }catch(e){}
+  window.addEventListener('popstate', function(e){
+    const st=e.state;
+    if(st && Array.isArray(st.toriStack) && st.toriStack.length){
+      tossStack=st.toriStack.slice();
+      applyScreen(tossStack[tossStack.length-1]);
+    }else{
+      tossStack=['home'];
+      applyScreen('home');
+    }
+  });
+}
+/* ============ 오답 풀이 도우미 (2026-12-28) ============ */
+/* 오답 화면에서 "정답은 ○○이야"만 보여 주지 않고, 실제 문제의 숫자로 계산 과정을 만들어 보여 줍니다. */
+function toriNum(n){
+  if(typeof n!=='number'||!isFinite(n)) return String(n);
+  const r=Math.round(n*1e6)/1e6;
+  return String(r);
+}
+function toriEulStr(v){ const s=String(v); if(s.indexOf('.')>=0) return '를'; const n=parseInt(s,10); return (typeof g5Bat==='function'?g5Bat(n):true)?'을':'를'; }
+function toriIStr(v){ const s=String(v); if(s.indexOf('.')>=0) return '가'; const n=parseInt(s,10); return (typeof g5Bat==='function'?g5Bat(n):true)?'이':'가'; }
+function toriEsc(s){ return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function toriDecimals(s){ s=String(s); const i=s.indexOf('.'); return i<0?0:s.length-i-1; }
+function toriDecShift(s,k){
+  s=String(s).trim();
+  if(s[0]==='-') return '-'+toriDecShift(s.slice(1),k);
+  let ipfp=s.split('.');
+  let ip=ipfp[0]||'0', fp=ipfp[1]||'';
+  const digits=ip+fp;
+  const pos=ip.length+k;
+  let out;
+  if(pos>=digits.length) out=digits+'0'.repeat(pos-digits.length);
+  else if(pos<=0) out='0.'+'0'.repeat(-pos)+digits;
+  else out=digits.slice(0,pos)+'.'+digits.slice(pos);
+  let parts=out.split('.');
+  parts[0]=parts[0].replace(/^0+(?=\d)/,'')||'0';
+  if(parts.length>1){ parts[1]=parts[1].replace(/0+$/,''); if(!parts[1]) parts.pop(); }
+  return parts.join('.');
+}
+/* 식을 순서대로 계산하며 단계별 식을 만든다. (예: "3 × (5 + 7) − 8") */
+function toriArithSteps(expr){
+  const src=String(expr).replace(/\s+/g,'').replace(/-/g,'−').replace(/\*/g,'×').replace(/\//g,'÷');
+  const tokens=[]; let i=0;
+  while(i<src.length){
+    const ch=src[i];
+    if(/[0-9.]/.test(ch)){
+      let j=i; while(j<src.length && /[0-9.]/.test(src[j])) j++;
+      const s=src.slice(i,j);
+      if(!/^\d+(\.\d+)?$/.test(s)) return null;
+      tokens.push({t:'n', v:s}); i=j;
+    }else if('+−×÷'.indexOf(ch)>=0){ tokens.push({t:'o', v:ch}); i++; }
+    else if(ch==='('||ch===')'){ tokens.push({t:ch}); i++; }
+    else return null;
+  }
+  if(!tokens.length || !tokens.some(t=>t.t==='o')) return null;
+  let pos=0; const steps=[];
+  const rnd6=v=>Math.round(v*1e6)/1e6;
+  function parseExpr(){
+    let left=parseTerm();
+    while(pos<tokens.length && tokens[pos].t==='o' && (tokens[pos].v==='+'||tokens[pos].v==='−')){
+      const op=tokens[pos++].v;
+      const right=parseTerm();
+      const val=rnd6(op==='+' ? left.val+right.val : left.val-right.val);
+      steps.push(left.str+' '+op+' '+right.str+' = '+toriNum(val));
+      left={val:val, str:toriNum(val)};
+    }
+    return left;
+  }
+  function parseTerm(){
+    let left=parseFactor();
+    while(pos<tokens.length && tokens[pos].t==='o' && (tokens[pos].v==='×'||tokens[pos].v==='÷')){
+      const op=tokens[pos++].v;
+      const right=parseFactor();
+      const val=rnd6(op==='×' ? left.val*right.val : left.val/right.val);
+      steps.push(left.str+' '+op+' '+right.str+' = '+toriNum(val));
+      left={val:val, str:toriNum(val)};
+    }
+    return left;
+  }
+  function parseFactor(){
+    const tk=tokens[pos];
+    if(!tk) throw new Error('eof');
+    if(tk.t==='o' && tk.v==='−'){ pos++; const f=parseFactor(); return {val:-f.val, str:'−'+f.str}; }
+    if(tk.t==='n'){ pos++; return {val:parseFloat(tk.v), str:tk.v}; }
+    if(tk.t==='('){
+      pos++; const e=parseExpr();
+      if(tokens[pos] && tokens[pos].t===')') pos++;
+      return e;
+    }
+    throw new Error('bad');
+  }
+  try{
+    const res=parseExpr();
+    if(pos!==tokens.length) return null;
+    return {value:res.val, steps:steps};
+  }catch(e){ return null; }
+}
+/* 문제 문자열과 정답으로 {steps:[...], tip:'...'}를 만든다. (모두 실제 숫자로 계산) */
+function toriSolution(qStr, answer, unit){
+  const q=String(qStr==null?'':qStr).trim();
+  const ansNum=(typeof answer==='number')?answer:parseFloat(answer);
+  const out={steps:[], tip:''};
+  const add=s=>out.steps.push(s);
+  if(!q) return out;
+  let m;
+
+  /* 1) 5학년 약수·배수: "12와 18의 최대공약수" */
+  m=q.match(/^(\d+)[과와]\s*(\d+)의\s*(최대공약수|최소공배수)$/);
+  if(m){
+    const p=+m[1], r=+m[2];
+    let a=p, b=r; const divs=[];
+    for(let d=2; d<=Math.min(a,b); d++){
+      while(a%d===0 && b%d===0){
+        add(a+' ÷ '+d+' = '+(a/d)+',  '+b+' ÷ '+d+' = '+(b/d));
+        divs.push(d); a=a/d; b=b/d;
+      }
+    }
+    if(m[3]==='최대공약수'){
+      if(divs.length) add('공통으로 나눈 수를 모두 곱하면: '+divs.join(' × ')+' = '+(divs.reduce((x,y)=>x*y,1)));
+      else add(p+'와 '+r+'은(는) 1 말고는 공통으로 나누는 수가 없어요.');
+      out.tip='두 수를 공통으로 나누어떨어지게 하는 수 중 가장 큰 수가 최대공약수예요.';
+    }else{
+      const lcm=p/g5Gcd(p,r)*r;
+      if(divs.length) add('나눈 수와 남은 수를 모두 곱하면: '+divs.join(' × ')+' × '+a+' × '+b+' = '+lcm);
+      else add(p+' × '+r+' = '+lcm);
+      out.tip='두 수의 공배수 중 가장 작은 수가 최소공배수예요.';
+    }
+    return out;
+  }
+
+  /* 2) 분수 */
+  /* 2-1) 자연수 ÷ 단위분수 : 9 ÷ 1/4 */
+  m=q.match(/^(\d+)\s*÷\s*1\/(\d+)$/);
+  if(m){
+    const n=+m[1], d=+m[2];
+    add(n+' ÷ 1/'+d+' = '+n+' × '+d+' = '+(n*d));
+    out.tip='<b>분수로 나눌 때는 뒤 분수를 거꾸로 바꿔 곱해요!</b> '+n+' 안에 1/'+d+' 조각이 '+(n*d)+'번 들어가요.';
+    return out;
+  }
+  /* 2-1b) 자연수 ÷ 진분수 : 8 ÷ 4/5 */
+  m=q.match(/^(\d+)\s*÷\s*(\d+)\/(\d+)$/);
+  if(m){
+    const n=+m[1], a=+m[2], b=+m[3];
+    add(n+' ÷ '+a+'/'+b+' = '+n+' × '+b+'/'+a);
+    if(n%a===0) add('= ('+n+' ÷ '+a+') × '+b+' = '+(n/a)+' × '+b+' = '+toriNum(n*b/a));
+    else add('= '+(n*b)+' ÷ '+a+' = '+toriNum(n*b/a));
+    out.tip='<b>분수로 나눌 때는 뒤 분수를 거꾸로 바꿔 곱해요!</b> '+n+' 안에 '+a+'/'+b+' 조각이 '+toriNum(n*b/a)+'번 들어가요.';
+    return out;
+  }
+  /* 2-2) 분수 ÷ 자연수 = □/.. */
+  m=q.match(/^(\d+)\/(\d+)\s*÷\s*(\d+)\s*=\s*□\/(\d+)$/);
+  if(m){
+    const a=+m[1], b=+m[2], n=+m[3], D=+m[4];
+    add('분모에 '+n+'을 곱해요: '+b+' × '+n+' = '+(b*n));
+    add(a+'/'+b+' ÷ '+n+' = '+a+'/'+D+'  →  □ = '+a);
+    out.tip='분수를 자연수로 나누면 분자는 그대로 두고 분모에 그 수를 곱해요.';
+    return out;
+  }
+  /* 2-3) 분수 ÷ 분수 = □/.. */
+  m=q.match(/^(\d+)\/(\d+)\s*÷\s*(\d+)\/(\d+)\s*=\s*□\/(\d+)$/);
+  if(m){
+    const a=+m[1], b=+m[2], c=+m[3], d=+m[4], D=+m[5];
+    if(b===d && D===c){
+      add('분모가 같으면 분자끼리 나눠요: '+a+' ÷ '+c+' = '+a+'/'+c);
+      add(a+'/'+b+' ÷ '+c+'/'+d+' = '+a+'/'+D+'  →  □ = '+a);
+      out.tip='분모가 같을 때는 분자끼리 나누면 돼요.';
+    }else{
+      add('나누는 분수를 뒤집어 곱해요: '+a+'/'+b+' × '+d+'/'+c);
+      add('분자: '+a+' × '+d+' = '+(a*d)+',  분모: '+b+' × '+c+' = '+(b*c));
+      add(a+'/'+b+' ÷ '+c+'/'+d+' = '+(a*d)+'/'+D+'  →  □ = '+(a*d));
+      out.tip='<b>분수로 나눌 때는 뒤 분수를 거꾸로 바꿔 곱해요!</b> 분자는 분자끼리, 분모는 분모끼리 곱해요.';
+    }
+    return out;
+  }
+  /* 2-4) 크기가 같은 분수: A/B = C/□ */
+  m=q.match(/^(\d+)\/(\d+)\s*=\s*(\d+)\/(□)$/);
+  if(m){
+    const n1=+m[1], d1=+m[2], n2=+m[3];
+    if(n2>0 && n1%n2===0){
+      const k=n1/n2;
+      add('분자: '+n1+' ÷ '+k+' = '+n2);
+      add('분모: '+d1+' ÷ '+k+' = '+(d1/k));
+      add(n1+'/'+d1+' = '+n2+'/'+(d1/k)+'  →  □ = '+(d1/k));
+      out.tip='분자와 분모를 같은 수로 나누면 크기가 같은 분수예요.';
+      return out;
+    }
+  }
+  /* 2-5) 분수 × 분수 = □/.. */
+  m=q.match(/^(\d+)\/(\d+)\s*×\s*(\d+)\/(\d+)\s*=\s*□\/(\d+)$/);
+  if(m){
+    const a=+m[1], b=+m[2], c=+m[3], d=+m[4], D=+m[5];
+    add('분자는 분자끼리: '+a+' × '+c+' = '+(a*c));
+    add('분모는 분모끼리: '+b+' × '+d+' = '+(b*d));
+    add(a+'/'+b+' × '+c+'/'+d+' = '+(a*c)+'/'+D+'  →  □ = '+(a*c));
+    out.tip='분수끼리 곱할 때는 분자는 분자끼리, 분모는 분모끼리 곱해요.';
+    return out;
+  }
+  /* 2-6) 분수 × 자연수 */
+  m=q.match(/^(\d+)\/(\d+)\s*×\s*(\d+)$/);
+  if(m){
+    const a=+m[1], b=+m[2], n=+m[3];
+    add('분자에 '+n+'을 곱해요: '+a+' × '+n+' = '+(a*n));
+    add(a+'/'+b+' × '+n+' = '+(a*n)+'/'+b+' = '+toriNum(a*n/b));
+    out.tip='분수에 자연수를 곱할 때는 분자에 그 수를 곱해요.';
+    return out;
+  }
+  m=q.match(/^(\d+)\s*×\s*(\d+)\/(\d+)$/);
+  if(m){
+    const n=+m[1], a=+m[2], b=+m[3];
+    add('분자에 '+n+'을 곱해요: '+a+' × '+n+' = '+(a*n));
+    add(n+' × '+a+'/'+b+' = '+(a*n)+'/'+b+' = '+toriNum(a*n/b));
+    out.tip='분수에 자연수를 곱할 때는 분자에 그 수를 곱해요.';
+    return out;
+  }
+  /* 2-7) 분모가 다른 분수의 덧셈·뺄셈: A/B ± C/D = □/L */
+  m=q.match(/^(\d+)\/(\d+)\s*([+−])\s*(\d+)\/(\d+)\s*=\s*□\/(\d+)$/);
+  if(m){
+    const a=+m[1], b=+m[2], op=m[3], c=+m[4], d=+m[5], L=+m[6];
+    const X=a*L/b, Y=c*L/d, r=op==='+'?X+Y:X-Y;
+    add('통분: '+a+'/'+b+' = '+X+'/'+L+',  '+c+'/'+d+' = '+Y+'/'+L+'  (공통 분모 '+L+')');
+    add(X+' '+op+' '+Y+' = '+r+'  →  '+r+'/'+L);
+    out.tip='분모가 다르면 먼저 통분해서 분모를 같게 만든 뒤, 분자끼리 '+(op==='+'?'더해요.':'빼요.');
+    return out;
+  }
+
+  /* 3) 소수 */
+  m=q.match(/^(\d+\.?\d*)\s*×\s*(\d+\.?\d*)$/);
+  if(m && (m[1].indexOf('.')>=0 || m[2].indexOf('.')>=0)){
+    const sa=m[1], sb=m[2];
+    const da=toriDecimals(sa), db=toriDecimals(sb);
+    const ia=parseInt(sa.replace('.',''),10), ib=parseInt(sb.replace('.',''),10);
+    add(ia+' × '+ib+' = '+(ia*ib)+'  (먼저 자연수처럼 곱해요)');
+    add('소수점 아래 '+da+'+'+db+' = '+(da+db)+'자리 → '+toriNum(ansNum));
+    out.tip='소수끼리 곱할 때는 자연수처럼 곱한 뒤, 두 수의 소수점 아래 자리 수를 더한 만큼 소수점을 찍어요.';
+    return out;
+  }
+  m=q.match(/^(\d+\.?\d*)\s*÷\s*(\d+\.?\d*)$/);
+  if(m && (m[1].indexOf('.')>=0 || m[2].indexOf('.')>=0)){
+    const sa=m[1], sb=m[2];
+    const da=toriDecimals(sa), db=toriDecimals(sb);
+    if(db>0){
+      const sA=toriDecShift(sa,db), sB=toriDecShift(sb,db);
+      add('나누는 수 '+sb+'를 자연수로 만들려고 두 수에 '+(Math.pow(10,db))+'을 곱해요: '+sA+' ÷ '+sB);
+      const da2=toriDecimals(sA);
+      if(da2>0){
+        const ia=parseInt(sA.replace('.',''),10), ib=parseInt(sB,10);
+        add(ia+' ÷ '+ib+' = '+toriNum(ia/ib)+'  →  소수점 아래 '+da2+'자리 → '+toriNum(ansNum));
+      }else{
+        add(sA+' ÷ '+sB+' = '+toriNum(ansNum));
+      }
+      out.tip='나누는 수가 소수이면 두 수에 똑같이 10, 100을 곱해서 나누는 수를 자연수로 만든 뒤 계산해요.';
+    }else{
+      const ia=parseInt(sa.replace('.',''),10), ib=parseInt(sb,10);
+      add(ia+' ÷ '+ib+' = '+toriNum(ia/ib)+'  →  소수점 아래 '+da+'자리 → '+toriNum(ansNum));
+      out.tip='소수 ÷ 자연수는 자연수처럼 나눈 뒤 소수점을 그대로 올려 찍어요.';
+    }
+    return out;
+  }
+
+  /* 4) 비례식 · 백분율 */
+  m=q.match(/^(□|\d+)\s*:\s*(□|\d+)\s*=\s*(□|\d+)\s*:\s*(□|\d+)$/);
+  if(m){
+    const t=[m[1],m[2],m[3],m[4]];
+    const bi=t.indexOf('□');
+    if(bi>=0){
+      const v=t.map(x=>x==='□'?NaN:parseInt(x,10));
+      let coef, prod, isOuter;
+      if(bi===0){ coef=v[3]; prod=v[1]*v[2]; isOuter=true; }
+      else if(bi===3){ coef=v[0]; prod=v[1]*v[2]; isOuter=true; }
+      else if(bi===1){ coef=v[2]; prod=v[0]*v[3]; isOuter=false; }
+      else { coef=v[1]; prod=v[0]*v[3]; isOuter=false; }
+      add((isOuter?'외항의 곱':'내항의 곱')+'과 '+(isOuter?'내항의 곱':'외항의 곱')+'은 같아요: '+prod+' = '+coef+' × □');
+      add('□ = '+prod+' ÷ '+coef+' = '+toriNum(prod/coef));
+      out.tip='비례식에서 바깥쪽 두 수(외항)의 곱과 안쪽 두 수(내항)의 곱은 항상 같아요.';
+      return out;
+    }
+  }
+  m=q.match(/^(\d+)\s*의\s*(\d+)\s*%$/);
+  if(m){
+    const N=+m[1], p=+m[2];
+    add(N+' × '+p+' ÷ 100 = '+(N*p)+' ÷ 100 = '+toriNum(N*p/100));
+    out.tip='%는 100에 대한 비율이에요. “'+N+'의 '+p+'%”는 '+N+' × '+p+' ÷ 100으로 계산해요.';
+    return out;
+  }
+
+  /* 5) 문장형 문제 (1~4학년 연산 단원) */
+  m=q.match(/^(\d+)보다 1 큰 수는 무엇일까요\?$/);
+  if(m){ const n=+m[1]; add(n+' 다음 수예요: '+n+' + 1 = '+(n+1)); out.tip='1 더 큰 수는 바로 다음 수예요.'; return out; }
+  m=q.match(/^(\d+)보다 1 작은 수는 무엇일까요\?$/);
+  if(m){ const n=+m[1]; add(n+' 바로 앞의 수예요: '+n+' − 1 = '+(n-1)); out.tip='1 작은 수는 바로 앞의 수예요.'; return out; }
+  m=q.match(/^다음 두 수 중 더 큰 수를 쓰세요: (\d+), (\d+)$/);
+  if(m){ const a=+m[1], b=+m[2]; add('두 수를 비교하면 '+(a>b? a+' > '+b : b+' > '+a)+' → 더 큰 수는 '+(a>b?a:b)); out.tip='두 수의 크기를 비교해 더 큰 수를 찾아요.'; return out; }
+  m=q.match(/^다음에 올 수를 쓰세요: (\d+), (\d+), (\d+), \?$/);
+  if(m){ const a=+m[1], b=+m[2], c=+m[3]; add(a+' → '+b+' → '+c+' : 1씩 커지는 규칙이에요'); add(c+' + 1 = '+(c+1)); out.tip='수들이 어떻게 변하는지 규칙을 찾으면 다음 수를 알 수 있어요.'; return out; }
+  m=q.match(/^□ \+ (\d+) = (\d+) 일 때 □는 얼마일까요\?$/);
+  if(m){ const y=+m[1], t=+m[2]; add('□ = '+t+' − '+y+' = '+(t-y)); out.tip='더해서 '+t+'이 되는 수는 '+t+'에서 '+y+'을 빼서 구해요.'; return out; }
+  m=q.match(/^(\d+) − □ = (\d+) 일 때 □는 얼마일까요\?$/);
+  if(m){ const t=+m[1], x=+m[2]; add('□ = '+t+' − '+x+' = '+(t-x)); out.tip='빼서 '+x+'이 남는 수는 '+t+'에서 '+x+'을 빼서 구해요.'; return out; }
+  m=q.match(/^(\d+)씩 (\d+)묶음은 모두 몇 개일까요\?$/);
+  if(m){ const a=+m[1], b=+m[2]; add(a+'씩 '+b+'묶음: '+a+' × '+b+' = '+(a*b)); out.tip='같은 수씩 여러 묶음이 있으면 곱셈으로 나타내요.'; return out; }
+  m=q.match(/^(\d+)의 (\d+)배는 얼마일까요\?$/);
+  if(m){ const a=+m[1], b=+m[2]; add(a+'의 '+b+'배: '+a+' × '+b+' = '+(a*b)); out.tip='몇 배는 그 수를 몇 번 더한 것과 같아요.'; return out; }
+  m=q.match(/^(\d+)을\(를\) (\d+)번 더한 값은 얼마일까요\?$/);
+  if(m){ const a=+m[1], b=+m[2]; add(a+toriEulStr(a)+' '+b+'번 더하기: '+a+' × '+b+' = '+(a*b)); out.tip='같은 수를 여러 번 더하면 곱셈으로 간단히 쓸 수 있어요.'; return out; }
+  m=q.match(/^.+? (\d+)개를 (\d+)명에게 똑같이 나누어 주면 한 명이 몇 개씩 받을까요\?$/);
+  if(m){ const a=+m[1], b=+m[2]; add(a+' ÷ '+b+' = '+(a/b)+' (몫)'); out.tip='똑같이 나누어 주는 것은 나눗셈으로 계산해요. '+b+' × '+(a/b)+' = '+a+'인지 확인해 보세요.'; return out; }
+  m=q.match(/^한 상자에 (\d+)개씩 (\d+)상자가 있어요\. 모두 몇 개일까요\?$/);
+  if(m){ const a=+m[1], b=+m[2]; add(a+' × '+b+' = '+(a*b)); out.tip='한 상자에 든 수 × 상자 수를 곱하면 전체 개수가 돼요.'; return out; }
+  m=q.match(/^(\d+) ÷ (\d+) 의 몫은 얼마일까요\?$/);
+  if(m){ const a=+m[1], b=+m[2]; const qq=Math.floor(a/b), rr=a%b; add(b+' × '+qq+' = '+(b*qq)); if(rr>0) add(a+' − '+(b*qq)+' = '+rr+' (나머지)'); add('몫 = '+qq); out.tip='몫은 나누어지는 수 안에 나누는 수가 몇 번 들어가는지 세면 돼요.'; return out; }
+  m=q.match(/^(\d+) ÷ (\d+) 의 나머지는 얼마일까요\?$/);
+  if(m){ const a=+m[1], b=+m[2]; const qq=Math.floor(a/b), rr=a%b; add(b+' × '+qq+' = '+(b*qq)); add(a+' − '+(b*qq)+' = '+rr); out.tip='몫을 먼저 구한 뒤, 나누어지는 수에서 (나누는 수 × 몫)을 빼면 나머지가 돼요.'; return out; }
+
+  /* 6) 정수 두 수의 곱셈: 자리 나누어 풀기 */
+  m=q.match(/^(\d+)\s*×\s*(\d+)$/);
+  if(m){
+    let x=+m[1], y=+m[2];
+    const prod=x*y;
+    if(x<10 && y<10){
+      add(x+' × '+y+' = '+prod);
+      out.tip='곱셈구구를 떠올려 보세요. '+x+' × '+y+' = '+prod;
+      return out;
+    }
+    if(x<10 && y>=10){ const t=x; x=y; y=t; }
+    if(y<10){
+      const tens=Math.floor(x/10)*10, ones=x%10;
+      if(ones===0){ add(x+' × '+y+' = '+prod); }
+      else{
+        add('쪼개서 곱해요: '+x+' = '+tens+' + '+ones);
+        add(tens+' × '+y+' = '+(tens*y));
+        add(ones+' × '+y+' = '+(ones*y));
+        add((tens*y)+' + '+(ones*y)+' = '+prod);
+      }
+      out.tip='두 자리 수를 몇십과 몇으로 나누어 각각 곱한 뒤 더해요.';
+      return out;
+    }
+    const tens=Math.floor(y/10)*10, ones=y%10;
+    if(ones===0){
+      add(x+' × '+(y/10)+' = '+(prod/10));
+      add((prod/10)+' × 10 = '+prod);
+      out.tip='곱하는 수 끝의 0은 잠시 빼고 곱한 뒤, 마지막에 0을 붙여요.';
+      return out;
+    }
+    add('쪼개서 곱해요: '+y+' = '+tens+' + '+ones);
+    add(x+' × '+tens+' = '+(x*tens));
+    add(x+' × '+ones+' = '+(x*ones));
+    add((x*tens)+' + '+(x*ones)+' = '+prod);
+    out.tip='곱하는 수를 몇십과 몇으로 나누어 각각 곱한 뒤 더해요.';
+    return out;
+  }
+
+  /* 7) 사칙연산 식 (혼합 계산 포함) */
+  if(/^[\d.\s+−×÷()]+$/.test(q)){
+    const ev=toriArithSteps(q);
+    if(ev && ev.steps.length){
+      out.steps=ev.steps;
+      const ops=(q.match(/[+−×÷]/g)||[]);
+      const hasParen=q.indexOf('(')>=0;
+      const kinds=new Set(ops);
+      if(kinds.size>1 || hasParen){
+        out.tip='( ) 안 → 곱셈·나눗셈 → 덧셈·뺄셈 순서로 계산해요.';
+      }else if(kinds.has('+')) out.tip='일의 자리부터 자리끼리 더해요. 받아올림이 있으면 윗자리로 1을 올려요.';
+      else if(kinds.has('−')) out.tip='뺄 수 없으면 윗자리에서 10을 빌려와요(받아내림).';
+      else if(kinds.has('÷')) out.tip='몫 × 나누는 수 = 나누어지는 수가 되는지 곱셈으로 확인해요.';
+      else if(kinds.has('×')) out.tip='곱하는 수를 몇십과 몇으로 나누어 곱하면 쉬워요.';
+      return out;
+    }
+  }
+  return out;
+}
+function toriSolutionHTML(q, ans, unit, opts){
+  opts=opts||{};
+  const sol=toriSolution(q, ans, unit);
+  const ansText=toriEsc(String(ans)+(unit||''));
+  let h='<div class="solhead">'+(opts.header || ('💡 정답은 <b>'+ansText+'</b>이야! <span class="solhead-sub">이렇게 풀어요</span>'))+'</div>';
+  if(sol.steps.length){
+    h+='<div class="solsteps">'+sol.steps.map((s,i)=>'<div class="solstep"><span class="solno">'+(i+1)+'</span><span>'+s+'</span></div>').join('')+'</div>';
+  }else if(!opts.noFallback){
+    h+='<div class="solsteps"><div class="solstep"><span class="solno">1</span><span>정답은 '+ansText+'이에요. 문제를 다시 읽고 식을 세워 보면 왜 그런지 알 수 있어요.</span></div></div>';
+  }
+  if(sol.tip) h+='<div class="soltip">'+sol.tip+'</div>';
+  return h;
+}
+function toriSolutionLine(q, ans, unit){
+  const sol=toriSolution(q, ans, unit);
+  return sol.steps.length ? sol.steps.join(' → ') : '';
+}
+function showSol(id, q, ans, opts){
+  opts=opts||{};
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.innerHTML=toriSolutionHTML(q, ans, opts.unit||'', opts);
+  if(opts.nextLabel && opts.nextFn){
+    el.insertAdjacentHTML('beforeend','<button class="btn btn-mint solnext" onclick="'+opts.nextFn+'">'+opts.nextLabel+'</button>');
+  }
+  el.hidden=false;
+}
+function hideSol(id){ const el=document.getElementById(id); if(el){ el.hidden=true; el.innerHTML=''; } }
+/* 혼자 풀기 결과: 함께 풀기의 풀이 방법(think.methods)이나 아이디어를 결과 아래에 보여 줍니다. */
+function soloSolutionHTML(p){
+  if(p && p.think && p.think.methods && p.think.methods.length){
+    let h='<div class="solhead">💡 이렇게 풀어요</div><div class="solsteps">';
+    p.think.methods.forEach(function(m,i){
+      h+='<div class="solstep"><span class="solno">'+(i+1)+'</span><span><b>'+m.label+'</b>'+(m.dots?' : '+m.dots:'')+' — '+m.txt+'</span></div>';
+    });
+    h+='</div>';
+    if(p.think.close) h+='<div class="soltip">'+p.think.close+'</div>';
+    return h;
+  }
+  if(p && p.ideas && p.ideas.length){
+    let h='<div class="solhead">💡 이렇게 풀어요</div><div class="solsteps">';
+    p.ideas.forEach(function(d,i){
+      h+='<div class="solstep"><span class="solno">'+(i+1)+'</span><span>'+String(d[1]).replace(/\?/g, p.answer)+'</span></div>';
+    });
+    h+='</div>';
+    if(p.praise) h+='<div class="soltip">'+p.praise+'</div>';
+    return h;
+  }
+  return toriSolutionHTML(p.q, p.answer, p.unit, {header:'💡 이렇게 풀어요'});
+}
+
+
 let grade=1;
 let overlayReturnScreen=null;
 function pickGrade(g){
@@ -1126,7 +1602,8 @@ function renderReview(){
   wrap.innerHTML=shown.slice().reverse().map(item=>{
     const meta=classifyWrongItem(item.q).meta;
     const qSafe=item.q.replace(/'/g,"\\'");
-    return '<div class="review-item"><div><div class="rtype">'+meta.emoji+' '+meta.label+'</div><div class="rq">'+g5Disp(item.q)+'</div><div class="ra">정답 '+item.a+'</div></div><button class="rdel" onclick="event.stopPropagation();deleteReviewItem(\''+qSafe+'\')">✕</button></div>';
+    const solLine=toriSolutionLine(item.q, item.a);
+    return '<div class="review-item"><div><div class="rtype">'+meta.emoji+' '+meta.label+'</div><div class="rq">'+g5Disp(item.q)+'</div><div class="ra">정답 '+item.a+'</div>'+(solLine?'<div class="rsol">💡 '+solLine+'</div>':'')+'</div><button class="rdel" onclick="event.stopPropagation();deleteReviewItem(\''+qSafe+'\')">✕</button></div>';
   }).join('');
   btns.style.display='flex';
 }
@@ -1287,10 +1764,11 @@ function makerBuild(){
     q=emo+' '+name+' '+total+unit+eulReulJS(unit)+' '+b+'명이 똑같이 나누면 한 명당 몇 '+unit+'일까요?';
     answer=a;
   }
-  makerCur={q:q,answer:answer,unit:unit,objEmo:emo,objName:name};
+  makerCur={q:q,answer:answer,unit:unit,objEmo:emo,objName:name,op:makerOp,a:a,b:b};
   document.getElementById('maker-qbox').textContent=q;
   document.getElementById('maker-result').style.display='block';
   document.getElementById('maker-feedback').textContent='';
+  hideSol('maker-sol');
   document.getElementById('maker-toast').textContent='';
   document.getElementById('maker-ans-input').value='';
   const mm=document.getElementById('maker-manual'); if(mm) mm.style.display='none';
@@ -1302,10 +1780,17 @@ function makerCheckAnswer(){
   if(v===makerCur.answer){
     fb.style.color='var(--mint-deep)';
     fb.textContent='정답! '+makerCur.answer+makerCur.unit+' 맞아요 🎉';
+    hideSol('maker-sol');
   }else{
     fb.style.color='#E85D5D';
-    fb.textContent='다시 한 번 풀어볼까? 힌트: 정답은 '+makerCur.answer+makerCur.unit+'이에요.';
+    fb.textContent='다시 한 번 풀어볼까? 아래 정답과 풀이를 함께 봐!';
+    showSol('maker-sol', makerSolQuestion(), makerCur.answer, {unit:makerCur.unit});
   }
+}
+function makerSolQuestion(){
+  if(!makerCur) return '';
+  if(makerCur.op==='÷') return (makerCur.a*makerCur.b)+' ÷ '+makerCur.b;
+  return makerCur.a+' '+makerCur.op+' '+makerCur.b;
 }
 function makerStoryText(){
   if(!makerCur) return '';
@@ -1496,6 +1981,7 @@ function newQuestion(){
   if(['frac','fd'].indexOf(g5Type(p.q))>=0) document.getElementById('qtext').innerHTML=g5Disp(p.q); else document.getElementById('qtext').textContent=p.q;
   document.getElementById('qtext').style.fontSize=(grade>=5&&p.q.length>9)?'1.7rem':'';
   setQuestionTag('speed-qtag',p.q);
+  hideSol('speed-sol');
   const box=document.getElementById('answers');box.innerHTML='';
   makeChoices(p.a,p.q).forEach(c=>{
     const b=document.createElement('button');
@@ -1544,16 +2030,24 @@ function pickAnswer(btn,val){
     badSound();
     [...document.getElementById('answers').children].forEach(b=>{if(Number(b.textContent)===answer)b.classList.add('right');});
     setMood(tori,'sad');
-    talk.textContent='괜찮아! 정답은 '+answer+'이야. 다시 가보자 💪';
+    talk.textContent='괜찮아! 정답은 '+answer+'이야. 아래 풀이를 보고 다시 가보자 💪';
     addWrong(grade,lastQ,answer);
+    updateHud();
+    showSol('speed-sol', lastQ, answer, {nextLabel:lives<=0?'결과 보기 👀':'다음 문제 →', nextFn:'speedContinue()'});
+    return;
   }
   updateHud();
   setTimeout(()=>{
-    if(lives<=0) return endSpeed(false);
-    if(count>=500) return endSpeed(true);
     setMood(tori,'happy');talk.textContent='좋아, 다음 문제!';
     newQuestion();
-  }, val===answer?750:1500);
+  }, 750);
+}
+function speedContinue(){
+  if(lives<=0) return endSpeed(false);
+  if(count>=500) return endSpeed(true);
+  setMood(document.getElementById('speed-tori'),'happy');
+  document.getElementById('speed-talk').textContent='좋아, 다음 문제!';
+  newQuestion();
 }
 function burstStars(el){
   const r=el.getBoundingClientRect();
@@ -5345,7 +5839,7 @@ function g4bBuild(count){
 (function(){
   const bankT=g4bBuild(100), bankS=g4bBuild(100);
   thinkBank[4]=bankT.map(function(it){ return {q:it.q,ask:it.think.ask,methods:it.think.methods,close:it.think.close,_k:it.kind,_a:it.answer}; });
-  soloBank[4]=bankS.map(function(it){ return {q:it.q,hint:it.solo.hint,ideas:it.solo.ideas,answer:it.answer,unit:it.unit,praise:it.solo.praise,_k:it.kind}; });
+  soloBank[4]=bankS.map(function(it){ return {q:it.q,hint:it.solo.hint,ideas:it.solo.ideas,answer:it.answer,unit:it.unit,praise:it.solo.praise,think:it.think,_k:it.kind}; });
 })();
 
 
@@ -5577,7 +6071,7 @@ function g5bBuild(count){
 (function(){
   const bankT=g5bBuild(100), bankS=g5bBuild(100);
   thinkBank[5]=bankT.map(function(it){ return {q:it.q,ask:it.think.ask,methods:it.think.methods,close:it.think.close,_k:it.kind,_a:it.answer}; });
-  soloBank[5]=bankS.map(function(it){ return {q:it.q,hint:it.solo.hint,ideas:it.solo.ideas,answer:it.answer,unit:it.unit,praise:it.solo.praise,_k:it.kind}; });
+  soloBank[5]=bankS.map(function(it){ return {q:it.q,hint:it.solo.hint,ideas:it.solo.ideas,answer:it.answer,unit:it.unit,praise:it.solo.praise,think:it.think,_k:it.kind}; });
 })();
 
 /* ============ 6학년 함께 풀기 · 혼자 풀기 문제은행 (정답은 항상 자연수) ============ */
@@ -5733,7 +6227,7 @@ function g6bBuild(count){
 (function(){
   const bankT=g6bBuild(100), bankS=g6bBuild(100);
   thinkBank[6]=bankT.map(function(it){ return {q:it.q,ask:it.think.ask,methods:it.think.methods,close:it.think.close,_k:it.kind,_a:it.answer}; });
-  soloBank[6]=bankS.map(function(it){ return {q:it.q,hint:it.solo.hint,ideas:it.solo.ideas,answer:it.answer,unit:it.unit,praise:it.solo.praise,_k:it.kind}; });
+  soloBank[6]=bankS.map(function(it){ return {q:it.q,hint:it.solo.hint,ideas:it.solo.ideas,answer:it.answer,unit:it.unit,praise:it.solo.praise,think:it.think,_k:it.kind}; });
 })();
 
 let soloIdx=-1, soloCur=null;
@@ -5800,6 +6294,7 @@ function renderSolo(p){
         '<button class="btn btn-big btn-mint" id="solo-reveal" onclick="soloReveal()" disabled style="margin-top:14px;">🔍 답 확인하기</button>'+
         '<div class="sreveal" id="solo-result">'+
           '<div class="rnum">정답은 <b>'+p.answer+p.unit+'</b>! 🎉</div>'+
+          '<div class="solbox" id="solo-sol" style="background:#fff;text-align:left;"></div>'+
           '<div class="rmsg">'+p.praise+'</div>'+
           '<div class="rexplain" id="solo-explain-fb"></div>'+
           '<button class="btn btn-mint" id="solo-bookmark-btn" onclick="bookmarkSoloProblem()" style="margin-top:12px;width:100%;">🔖 이 문제 다시 보고 싶어요</button>'+
@@ -5812,6 +6307,8 @@ function renderSolo(p){
       '<div class="sample-note">＊ 답을 스스로 적고, 어떻게 풀었는지 토리에게 설명 — 이게 "혼자 풀기"예요.</div>'+
     '</div>';
   document.getElementById('solo-qtext').dataset.raw=grade>=5?g5Disp(p.q):p.q;
+  const solEl=document.getElementById('solo-sol');
+  if(solEl) solEl.innerHTML=soloSolutionHTML(p);
 }
 
 function soloShow(id){
@@ -7593,6 +8090,7 @@ function mcqNext(){
   }
   q={prompt:q.prompt,visual:q.visual||'',explain:q.explain||'',choices:shuffleArr(q.choices.map(c=>({html:c.html,correct:!!c.correct})))};
   s.cur=q; s.missed=false; s.locked=false;
+  hideSol('mcq-sol');
   document.getElementById('mcq-progress').textContent=(s.idx+1)+' / '+s.total;
   document.getElementById('mcq-prompt').textContent=q.prompt;
   document.getElementById('mcq-visual').innerHTML=q.visual;
@@ -7621,9 +8119,24 @@ function mcqPick(i){
     if(!s.missed){ s.missed=true; s.newWrongs.push(q); }
     btn.classList.add('wrong'); btn.disabled=true;
     setMood(tori,'sad');
-    talk.textContent='아쉬워! 다시 한 번 골라봐 💪';
+    talk.textContent='아쉬워! 아래 풀이를 보고 다시 한 번 골라봐 💪';
+    showMcqSolution(q);
     beep(240,0.18,'square');
   }
+}
+function showMcqSolution(q){
+  const el=document.getElementById('mcq-sol');
+  if(!el) return;
+  const right=q.choices.find(c=>c.correct);
+  const rightHtml=(right&&right.html)||'';
+  let inner='<div class="solhead">💡 이렇게 풀어요</div>';
+  if(q.explain && q.explain.trim().length>=6){
+    inner+='<div class="solsteps"><div class="solstep"><span class="solno">1</span><span>'+q.explain+'</span></div></div>';
+  }else{
+    inner+='<div class="solsteps"><div class="solstep"><span class="solno">1</span><span>정답은 '+rightHtml+'이에요. 문제를 다시 읽고 왜 그런지 생각해 보세요.</span></div></div>';
+  }
+  el.innerHTML=inner;
+  el.hidden=false;
 }
 function mcqPrintCurrent(){ if(mcqState&&mcqState.unit&&!mcqState.retry) printSchoolTestUnit(mcqState.unit.id); }
 function calcPrintCurrent(){ if(calcSessionMode==='schooltest'&&schoolTestUnitId) printSchoolTestUnit(schoolTestUnitId); else generatePrintSheet(calcDiff); }
@@ -9111,6 +9624,7 @@ function newCalc(){
     calcOrigQ=''; calcOrigA=0; calcIsTwin=false;
   }
   calcAnswer=p.a; calcCurQ=p.q; calcInput=''; calcLocked=false;
+  hideSol('calc-sol');
   const qEl=document.getElementById('calc-q');
   const ansEl=document.getElementById('calc-ans');
   if(['frac','fd'].indexOf(g5Type(p.q))>=0) qEl.innerHTML=g5Disp(p.q); else qEl.textContent=p.q;
@@ -9212,6 +9726,7 @@ function calcCheck(){
   const tori=document.getElementById('calc-tori');
   const talk=document.getElementById('calc-talk');
   if(Number(calcInput)===calcAnswer){
+    hideSol('calc-sol');
     calcRight++; calcStreak++;
     document.getElementById('calc-right').textContent=calcRight;
     ansEl.className='calc-ans right';
@@ -9251,7 +9766,8 @@ function calcCheck(){
     document.getElementById('calc-streak-pill').style.display='none';
     ansEl.className='calc-ans wrong';
     setMood(tori,'sad');
-    talk.textContent='괜찮아, 다시 해보자! 💪';
+    talk.textContent='괜찮아! 아래 풀이를 보고 다시 풀어보자 💪';
+    showSol('calc-sol', calcCurQ, calcAnswer, {});
     if(!reviewSource){
       calcAutoCorrectRun=0;
       calcAutoWrongRun++;
@@ -9399,6 +9915,7 @@ function attemptMove(dr,dc){
   pendingDR=dr; pendingDC=dc;
   const p=genCalc();
   mazeAnswer=p.a; mazeCurQ=p.q;
+  hideSol('maze-sol');
   if(['frac','fd'].indexOf(g5Type(p.q))>=0) document.getElementById('maze-qtext').innerHTML=g5Disp(p.q); else document.getElementById('maze-qtext').textContent=p.q;
   setQuestionTag('maze-qtag',p.q);
   const box=document.getElementById('maze-answers'); box.innerHTML='';
@@ -9432,29 +9949,30 @@ function mazeAnswerPick(btn,val){
     badSound();
     [...document.getElementById('maze-answers').children].forEach(b=>{if(Number(b.textContent)===mazeAnswer)b.classList.add('right');});
     setMood(tori,'sad');
-    talk.textContent='앗, 오답이야! 정답은 '+mazeAnswer+'였어.';
+    talk.textContent='앗, 오답이야! 아래 풀이를 보고 다시 힘내자.';
     addWrong(grade,mazeCurQ,mazeAnswer);
-    setTimeout(()=>{
-      document.getElementById('maze-qmodal').classList.remove('on');
-      mazeLives--;
-      document.getElementById('maze-hearts').textContent='❤️'.repeat(Math.max(0,mazeLives))+'🤍'.repeat(Math.max(0,3-mazeLives));
-      document.getElementById('lava-flash').classList.add('on');
-      const here=document.getElementById('mc-'+mazePos.r+'-'+mazePos.c);
-      if(here) here.classList.add('shake');
-      const plr=document.getElementById('maze-player');
-      if(plr){ plr.classList.remove('spawn'); void plr.offsetWidth; plr.classList.add('fall'); }
-      badSound();
-      setTimeout(()=>{
-        document.getElementById('lava-flash').classList.remove('on');
-        if(here) here.classList.remove('shake');
-        if(mazeLives<=0) return mazeLose();
-        const plr2=document.getElementById('maze-player');
-        if(plr2){ plr2.classList.remove('fall'); void plr2.offsetWidth; plr2.classList.add('spawn'); }
-        talk.textContent='다시 해보자! 🔥';
-        setMood(tori,'think');
-      },850);
-    },700);
+    showSol('maze-sol', mazeCurQ, mazeAnswer, {nextLabel:'알았어, 계속하기', nextFn:'mazeAfterWrong()'});
   }
+}
+function mazeAfterWrong(){
+  document.getElementById('maze-qmodal').classList.remove('on');
+  mazeLives--;
+  document.getElementById('maze-hearts').textContent='❤️'.repeat(Math.max(0,mazeLives))+'🤍'.repeat(Math.max(0,3-mazeLives));
+  document.getElementById('lava-flash').classList.add('on');
+  const here=document.getElementById('mc-'+mazePos.r+'-'+mazePos.c);
+  if(here) here.classList.add('shake');
+  const plr=document.getElementById('maze-player');
+  if(plr){ plr.classList.remove('spawn'); void plr.offsetWidth; plr.classList.add('fall'); }
+  badSound();
+  setTimeout(()=>{
+    document.getElementById('lava-flash').classList.remove('on');
+    if(here) here.classList.remove('shake');
+    if(mazeLives<=0) return mazeLose();
+    const plr2=document.getElementById('maze-player');
+    if(plr2){ plr2.classList.remove('fall'); void plr2.offsetWidth; plr2.classList.add('spawn'); }
+    document.getElementById('maze-talk').textContent='다시 해보자! 🔥';
+    setMood(document.getElementById('maze-tori'),'think');
+  },850);
 }
 function mazeLose(){
   const o=document.getElementById('maze-overlay');
